@@ -16,3 +16,13 @@ int main()
 	}
 	CloseWindow();
 }
+
+
+/*
+winget install --id Git.Git -e --source winget
+git clone https://github.com/Microsoft/vcpkg.git
+cd vcpkg
+bootstrap-vcpkg.bat
+vcpkg integrate install
+vcpkg install raylib
+*/

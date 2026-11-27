@@ -7,6 +7,8 @@
 #include "Stair.h"
 #include "Character.h"
 #include "Player.h"
+#include "Gold.h"
+
 class Game
 {
 private:
@@ -16,6 +18,9 @@ private:
 	Vector2 playerPos;
 	Player* player;
 	std::vector<Tile*> map;
+	std::vector<Gold*> coins;
+
+	bool runGame = false;
 public:
 	Game();
 	~Game();

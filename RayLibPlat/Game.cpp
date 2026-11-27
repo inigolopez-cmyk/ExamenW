@@ -4,7 +4,7 @@
 
 Game::Game()
 {
-	InitWindow(screenWidth, screenHeight, "Plat");
+    InitWindow(screenWidth, screenHeight, "Plat");
     SetTargetFPS(30);
     player = new Player({ 50,50 }, 70);
 }
@@ -15,7 +15,7 @@ Game::~Game()
 
 void Game::InitGame()
 {
-	playerPos = { (float)screenWidth / 2,(float)screenWidth / 2 };
+    playerPos = { (float)screenWidth / 2,(float)screenWidth / 2 };
     for (int i = 0; i < 50; i++)
     {
         map.push_back(new Brick(i * 25, 425, 25));
@@ -51,29 +51,60 @@ void Game::InitGame()
         map.push_back(new Stair(200, i * 6, 90));
     }
 
+    //Gold
+    coins.push_back(new Gold(400, 475, 25));
+    coins.push_back(new Gold(500, 475, 25));
+    coins.push_back(new Gold(775, 475, 25));
+
 }
 
 void Game::Update()
 {
-    
+    if (runGame == true)
+        player->Update();
+
+    if (IsKeyPressed(KEY_SPACE))
+        runGame = true;
 }
 
 void Game::Draw()
 {
-    BeginDrawing();
 
-    ClearBackground(DARKBLUE);
-
-    DrawText("Ball Moving", 10, 10, 25, BLACK);
-    
-    player->Update();
-    player->Draw();
-
-    
-    for (auto i : map) //auto checa que tipo de variable es y la guarda
+    if (runGame == true)
     {
-        player->Collision(*i);
-        i->Draw();
+
+
+
+        ClearBackground(DARKBLUE);
+
+        DrawText("Ball Moving", 10, 10, 25, BLACK);
+
+        player->Draw();
+
+
+        for (auto i : map) //auto checa que tipo de variable es y la guarda
+        {
+            player->Collision(*i);
+            i->Draw();
+        }
+
+        for (auto temp : coins)
+        {
+            temp->Draw();
+            if (player->CollectGold(*temp))
+            {
+                temp->SetIsActive(false);
+                //AddPoints();
+            }
+        }
+    }
+    else
+    {
+        BeginDrawing();
+        ClearBackground(DARKBLUE);
+        DrawText("LOAD RUNNER", 350, 300, 25, BLACK);
+
+        DrawText("PRESS SPACE TO START", 300, 400, 20, BLACK);
     }
 
     EndDrawing();

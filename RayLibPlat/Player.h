@@ -1,5 +1,7 @@
 #pragma once
 #include "Character.h"
+#include "Gold.h"
+
 class Player :
     public Character
 {
@@ -10,5 +12,6 @@ public:
     ~Player();
 
     void Update();
+    bool CollectGold(Gold& g);
 };
 
