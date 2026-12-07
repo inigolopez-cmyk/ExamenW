@@ -6,7 +6,7 @@ Game::Game()
 {
     InitWindow(screenWidth, screenHeight, "Plat");
     SetTargetFPS(30);
-    player = new Player({ 50,50 }, 70);
+    player = new Player({ 50,250 }, 70);
 }
 
 Game::~Game()

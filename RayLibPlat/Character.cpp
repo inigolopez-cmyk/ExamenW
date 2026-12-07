@@ -57,7 +57,8 @@ void Character::Collision(Tile& t)
 						velocity.x = 0;
 						isGrounded = true;					
 					}
-					else if (velocity.y > 0) 
+
+					if (velocity.y > 0) 
 					{
 						position.y = t.GetBoxCollider().y - 70;
 						velocity.y = 0;
@@ -67,6 +68,7 @@ void Character::Collision(Tile& t)
 					{
 						position.y = t.GetBoxCollider().y + 20;
 						velocity.y = 0;
+						isGrounded = true;
 					}
 				}
 
@@ -85,7 +87,7 @@ void Character::Collision(Tile& t)
 			}
 			else
 			{
-
+				isGrounded = true;
 			}
 		}
 		break;
