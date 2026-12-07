@@ -7,6 +7,10 @@ private:
 	float size;
 	Rectangle goldCollider;
 	bool isActive = true;
+
+	int points = 0;
+
+
 public:
 	Gold(float x, float y, float size);
 	~Gold();
@@ -17,4 +21,7 @@ public:
 
 	bool GetIsActive();
 	void SetIsActive(bool value);
+
+	int GetPoints();
+	void SetPoints(int p);
 };

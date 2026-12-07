@@ -60,13 +60,13 @@ void Character::Collision(Tile& t)
 
 					if (velocity.y > 0) 
 					{
-						position.y = t.GetBoxCollider().y - 70;
+						position.y = t.GetBoxCollider().y + 70;
 						velocity.y = 0;
 						isGrounded = true;
 					}
 					else if (velocity.y < 0) 
 					{
-						position.y = t.GetBoxCollider().y + 20;
+						position.y = t.GetBoxCollider().y - 20;
 						velocity.y = 0;
 						isGrounded = true;
 					}
@@ -83,7 +83,6 @@ void Character::Collision(Tile& t)
 			if (CheckCollisionRecs(player, t.GetBoxCollider()))
 			{
 				isGrounded = false;
-				isOnStairs = true;
 			}
 			else
 			{

@@ -7,6 +7,8 @@ class Player :
 {
 private:
 
+    int score = 0;
+
 public:
     Player(Vector2 pos, float s);
     ~Player();

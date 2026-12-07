@@ -3,7 +3,7 @@
 Player::Player(Vector2 pos, float s) :
 	Character(pos, s)
 {
-
+	score = 0;
 }
 
 Player::~Player()
@@ -19,11 +19,14 @@ void Player::Update()
 	if (isGrounded == false)
 	{
 		if (IsKeyDown(KEY_UP)) velocity.y -= moveSpeed;
-		if (IsKeyDown(KEY_W)) velocity.y -= moveSpeed;
+		//else velocity.y = 0;
+		else if (IsKeyDown(KEY_W)) velocity.y -= moveSpeed;
+		//else velocity.y = 0;
 
-		if (IsKeyDown(KEY_DOWN)) velocity.y += moveSpeed;
-		if (IsKeyDown(KEY_S)) velocity.y += moveSpeed;
-
+		else if (IsKeyDown(KEY_DOWN)) velocity.y += moveSpeed;
+		//else velocity.y = 0;
+		else if (IsKeyDown(KEY_S)) velocity.y += moveSpeed;
+		//else velocity.y = 0;
 
 		velocity.y += gravity;
 	}
@@ -31,12 +34,21 @@ void Player::Update()
 	{
 		isGrounded == true;
 		if (IsKeyDown(KEY_LEFT)) velocity.x -= moveSpeed;
-		if (IsKeyDown(KEY_A)) velocity.x -= moveSpeed;
+		//else velocity.x = 0;
+		else if (IsKeyDown(KEY_A)) velocity.x -= moveSpeed;
+		//else velocity.x = 0;
 
 
-		if (IsKeyDown(KEY_RIGHT)) velocity.x += moveSpeed;
-		if (IsKeyDown(KEY_D)) velocity.x += moveSpeed;
+
+		else if (IsKeyDown(KEY_RIGHT)) velocity.x += moveSpeed;
+		//else velocity.x = 0;
+
+		else if (IsKeyDown(KEY_D)) velocity.x += moveSpeed;
+		//else velocity.x = 0;
+
+
 		velocity.y += gravity;
+
 	}
 
 
