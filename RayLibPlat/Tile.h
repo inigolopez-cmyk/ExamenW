@@ -18,7 +18,7 @@ protected:
 	Rectangle boxCollider;
 	float timer;
 	void SetType(TileType t) { type = t; }
-
+	
 public:
 	Tile(float x, float y, float size);
 	~Tile();

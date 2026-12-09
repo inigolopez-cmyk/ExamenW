@@ -1,3 +1,8 @@
-﻿  Player.cpp
-C:\Github SAE\ExamenW\RayLibPlat\Player.cpp(35,14): warning C4553: "==": el resultado de la expresión no se usa. ¿Quiso decir "="?
+﻿  Game.cpp
+C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(22,35): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
+C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(28,34): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
+C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(34,34): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
+C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(40,39): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
+C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(46,37): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
+C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(52,40): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
   RayLibPlat.vcxproj -> C:\Github SAE\ExamenW\x64\Debug\RayLibPlat.exe

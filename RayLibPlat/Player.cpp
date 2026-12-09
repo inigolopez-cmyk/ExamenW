@@ -3,7 +3,7 @@
 Player::Player(Vector2 pos, float s) :
 	Character(pos, s)
 {
-	score = 0;
+
 }
 
 Player::~Player()
@@ -40,7 +40,7 @@ void Player::Update()
 
 
 
-		else if (IsKeyDown(KEY_RIGHT)) velocity.x += moveSpeed;
+		if (IsKeyDown(KEY_RIGHT)) velocity.x += moveSpeed;
 		//else velocity.x = 0;
 
 		else if (IsKeyDown(KEY_D)) velocity.x += moveSpeed;

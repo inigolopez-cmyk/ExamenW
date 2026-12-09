@@ -7,6 +7,7 @@ Game::Game()
     InitWindow(screenWidth, screenHeight, "Plat");
     SetTargetFPS(30);
     player = new Player({ 50,250 }, 70);
+    enemy1 = new Enemy({ 50, 250 }, 20);
 }
 
 Game::~Game()
@@ -80,6 +81,8 @@ void Game::Draw()
         DrawText("Ball Moving", 10, 10, 25, BLACK);
 
         player->Draw();
+
+        enemy1->Draw();
 
 
         for (auto i : map) //auto checa que tipo de variable es y la guarda

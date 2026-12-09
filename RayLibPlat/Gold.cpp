@@ -6,7 +6,6 @@ Gold::Gold(float x, float y, float size)
 	this->position.y = y;
 	this->size = size;
 	goldCollider = { x,y,size,size };
-	points = 100;
 }
 
 Gold::~Gold()
@@ -38,12 +37,3 @@ void Gold::SetIsActive(bool value)
 	this->isActive = value;
 }
 
-int Gold::GetPoints()
-{
-	return points;
-}
-
-void Gold::SetPoints(int p)
-{
-	this->points = p;
-}

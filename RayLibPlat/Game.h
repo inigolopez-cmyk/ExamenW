@@ -8,6 +8,7 @@
 #include "Character.h"
 #include "Player.h"
 #include "Gold.h"
+#include "Enemy.h"
 
 class Game
 {
@@ -17,6 +18,7 @@ private:
 	const int screenHeight = 600;
 	Vector2 playerPos;
 	Player* player;
+	Enemy* enemy1;
 	std::vector<Tile*> map;
 	std::vector<Gold*> coins;
 
