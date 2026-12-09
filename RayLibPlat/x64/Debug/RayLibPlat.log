@@ -1,8 +1,17 @@
-﻿  Game.cpp
+﻿  Character.cpp
+C:\Github SAE\ExamenW\RayLibPlat\Character.cpp(23,46): warning C4244: 'argumento': conversión de 'float' a 'int'; posible pérdida de datos
+C:\Github SAE\ExamenW\RayLibPlat\Character.cpp(23,40): warning C4244: 'argumento': conversión de 'float' a 'int'; posible pérdida de datos
+C:\Github SAE\ExamenW\RayLibPlat\Character.cpp(23,36): warning C4244: 'argumento': conversión de 'float' a 'int'; posible pérdida de datos
+C:\Github SAE\ExamenW\RayLibPlat\Character.cpp(23,24): warning C4244: 'argumento': conversión de 'float' a 'int'; posible pérdida de datos
+  Enemy.cpp
+  Game.cpp
 C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(22,35): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
 C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(28,34): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
 C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(34,34): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
 C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(40,39): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
 C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(46,37): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
 C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(52,40): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
+  Player.cpp
+  RayLibPlat.cpp
+  Generando código...
   RayLibPlat.vcxproj -> C:\Github SAE\ExamenW\x64\Debug\RayLibPlat.exe

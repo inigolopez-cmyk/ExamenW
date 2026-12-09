@@ -12,8 +12,15 @@ protected:
 	float gravity = .81f;
 	const float moveSpeed = 5.0f;
 	const float jumpForce = -2;
-	float size;
+	float size = 20.0f;
+
 	bool isGrounded = false;
+	bool isOnWall = false;
+	bool isOnBrick = false;
+	bool isInStairs = false;
+	bool wasInStairs = false;
+
+	bool isAlive = true;
 
 public:
 	Character(Vector2 pos, float s);
@@ -23,6 +30,13 @@ public:
 	void Draw();
 	void Collision(Tile & t);
 
+	void ResetFlags() 
+	{ 
+		isGrounded = false;
+		isOnWall = false;
+		isInStairs = false;
+		isOnBrick = false;
+	};
 
 };
 

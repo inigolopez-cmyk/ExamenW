@@ -34,9 +34,10 @@ void Character::Collision(Tile& t)
 		{
 			if (CheckCollisionRecs(player, t.GetBoxCollider()))
 			{
-				position.y = t.GetPosition().y - 70;
+				position.y = t.GetPosition().y - 20;
 				velocity.y = 0;
 				isGrounded = true;
+				isOnBrick = true;
 			}
 		}
 		break;
@@ -47,32 +48,31 @@ void Character::Collision(Tile& t)
 				{
 					if (velocity.x > 0) 
 					{
-						position.x = t.GetBoxCollider().x - 70;
+						position.x = t.GetBoxCollider().x - size;
 						velocity.x = 0;
 						isGrounded = true;
 					}
 					else if (velocity.x < 0) 
 					{
-						position.x = t.GetBoxCollider().x + 20;
+						position.x = t.GetBoxCollider().x + size;
 						velocity.x = 0;
 						isGrounded = true;					
 					}
 
 					if (velocity.y > 0) 
 					{
-						position.y = t.GetBoxCollider().y + 70;
+						position.y = t.GetBoxCollider().y - size;
 						velocity.y = 0;
 						isGrounded = true;
 					}
 					else if (velocity.y < 0) 
 					{
-						position.y = t.GetBoxCollider().y - 20;
+						position.y = t.GetBoxCollider().y + t.GetBoxCollider().height;
 						velocity.y = 0;
 						isGrounded = true;
 					}
+					isOnWall = true;
 				}
-
-
 			}
 
 
@@ -82,11 +82,7 @@ void Character::Collision(Tile& t)
 		{
 			if (CheckCollisionRecs(player, t.GetBoxCollider()))
 			{
-				isGrounded = false;
-			}
-			else
-			{
-				isGrounded = true;
+				isInStairs = true;
 			}
 		}
 		break;

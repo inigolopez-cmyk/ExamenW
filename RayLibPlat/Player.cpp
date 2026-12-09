@@ -13,43 +13,29 @@ Player::~Player()
 
 void Player::Update()
 {
-
+	velocity.x = 0;
 
 	//En player
-	if (isGrounded == false)
+	if (isGrounded || isInStairs)
 	{
-		if (IsKeyDown(KEY_UP)) velocity.y -= moveSpeed;
-		//else velocity.y = 0;
-		else if (IsKeyDown(KEY_W)) velocity.y -= moveSpeed;
-		//else velocity.y = 0;
+		if (IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A)) velocity.x -= moveSpeed;
+		if (IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D)) velocity.x += moveSpeed;
+	}
 
-		else if (IsKeyDown(KEY_DOWN)) velocity.y += moveSpeed;
-		//else velocity.y = 0;
-		else if (IsKeyDown(KEY_S)) velocity.y += moveSpeed;
-		//else velocity.y = 0;
-
-		velocity.y += gravity;
+	if (isInStairs)
+	{
+		velocity.y = 0;
+		if (IsKeyDown(KEY_UP) || IsKeyDown(KEY_W)) velocity.y = -moveSpeed;
+		if (IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S)) velocity.y = moveSpeed;
 	}
 	else
 	{
-		isGrounded == true;
-		if (IsKeyDown(KEY_LEFT)) velocity.x -= moveSpeed;
-		//else velocity.x = 0;
-		else if (IsKeyDown(KEY_A)) velocity.x -= moveSpeed;
-		//else velocity.x = 0;
-
-
-
-		if (IsKeyDown(KEY_RIGHT)) velocity.x += moveSpeed;
-		//else velocity.x = 0;
-
-		else if (IsKeyDown(KEY_D)) velocity.x += moveSpeed;
-		//else velocity.x = 0;
-
-
 		velocity.y += gravity;
-
 	}
+
+	if (wasInStairs && !isInStairs)
+		velocity.y = 0;
+	wasInStairs = isInStairs;
 
 
 	position.y += velocity.y;
