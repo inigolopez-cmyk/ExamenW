@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -132,7 +132,7 @@
     <ClCompile Include="RayLibPlat.cpp" />
     <ClCompile Include="Stair.cpp" />
     <ClCompile Include="Tile.cpp" />
-    <ClCompile Include="UI.cpp" />
+    <ClCompile Include="UpdateUI.cpp" />
     <ClCompile Include="Wall.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -144,7 +144,7 @@
     <ClInclude Include="Player.h" />
     <ClInclude Include="Stair.h" />
     <ClInclude Include="Tile.h" />
-    <ClInclude Include="UI.h" />
+    <ClInclude Include="UpdateUI.h" />
     <ClInclude Include="Wall.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

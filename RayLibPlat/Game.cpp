@@ -4,10 +4,11 @@
 
 Game::Game()
 {
+    hSize = 20.0;
     InitWindow(screenWidth, screenHeight, "Plat");
     SetTargetFPS(30);
-    player = new Player({ 50,100 }, 20);
-    enemy1 = new Enemy({ 50, 100 }, 20);
+    player = new Player({ 50,100 }, hSize);
+    enemy1 = new Enemy({ 50, 100 }, hSize);
 }
 
 Game::~Game()
@@ -19,43 +20,43 @@ void Game::InitGame()
     playerPos = { (float)screenWidth / 2,(float)screenWidth / 2 };
     for (int i = 0; i < 50; i++)
     {
-        map.push_back(new Brick(i * 20, 425, 25));
+        map.push_back(new Brick(i * 20, 425, hSize));
     }
 
     //DOWN-WALL
     for (int i = 0; i < 50; i++)
     {
-        map.push_back(new Wall(i * 20, 575, 25));
+        map.push_back(new Wall(i * 20, 575, hSize));
     }
 
     //UP-WALL
     for (int i = 0; i < 50; i++)
     {
-        map.push_back(new Wall(i * 20, 0, 25));
+        map.push_back(new Wall(i * 20, 0, hSize));
     }
 
     //LEFT-WALL
     for (int i = 0; i < 50; i++)
     {
-        map.push_back(new Wall(775, i * 25, 25));
+        map.push_back(new Wall(775, i * 25, vSize));
     }
 
     //RIGHT-WALL
     for (int i = 0; i < 50; i++)
     {
-        map.push_back(new Wall(0, i * 25, 25));
+        map.push_back(new Wall(0, i * 25, vSize));
     }
 
     //Stair
     for (int i = 0; i < 50; i++)
     {
-        map.push_back(new Stair(200, i * 9, 50));
+        map.push_back(new Stair(200, i * 9, hSize));
     }
 
     //Gold
-    coins.push_back(new Gold(400, 475, 25));
-    coins.push_back(new Gold(500, 475, 25));
-    coins.push_back(new Gold(775, 475, 25));
+    coins.push_back(new Gold(400, 475, hSize));
+    coins.push_back(new Gold(500, 475, hSize));
+    coins.push_back(new Gold(775, 475, hSize));
 
 }
 
@@ -78,11 +79,8 @@ void Game::Draw()
 
         ClearBackground(DARKBLUE);
 
-        DrawText("Ball Moving", 10, 10, 25, BLACK);
-
         player->Draw();
         enemy1->Draw();
-
 
 
         for (auto i : map) //auto checa que tipo de variable es y la guarda
@@ -97,9 +95,12 @@ void Game::Draw()
             if (player->CollectGold(*temp))
             {
                 temp->SetIsActive(false);
-                //AddPoints();
+                UI.AddScore(10);
             }
         }
+
+        DrawText(UI.GetScoreText(), 20, 20, 30, BLACK);
+
     }
     else
     {

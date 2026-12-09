@@ -28,15 +28,19 @@ public:
 
 	void Update();
 	void Draw();
-	void Collision(Tile & t);
+	void Collision(Tile& t);
 
-	void ResetFlags() 
-	{ 
+	void ResetFlags()
+	{
 		isGrounded = false;
 		isOnWall = false;
 		isInStairs = false;
 		isOnBrick = false;
 	};
+
+	float GetSize() { return size; }
+
+	void SetSize(int s) { size = s; }
 
 };
 

@@ -7,8 +7,9 @@
 #include "Stair.h"
 #include "Character.h"
 #include "Player.h"
-#include "Gold.h"
 #include "Enemy.h"
+#include "Gold.h"
+#include "UpdateUI.h"
 
 class Game
 {
@@ -21,6 +22,11 @@ private:
 	Enemy* enemy1;
 	std::vector<Tile*> map;
 	std::vector<Gold*> coins;
+
+	UpdateUI UI;
+
+	float hSize = 20.0f;
+	float vSize = 25.0f;
 
 	bool runGame = false;
 public:

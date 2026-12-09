@@ -1,6 +1,7 @@
 #pragma once
 #include "Character.h"
 #include "Gold.h"
+#include "UpdateUI.h"
 
 class Player :
     public Character
