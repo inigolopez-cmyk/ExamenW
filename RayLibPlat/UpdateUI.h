@@ -2,7 +2,6 @@
 #include <iostream>
 #include <string>
 #include "raylib.h"
-#include "player.h"
 
 class UpdateUI
 {

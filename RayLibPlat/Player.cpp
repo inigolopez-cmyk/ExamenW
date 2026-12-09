@@ -46,11 +46,16 @@ bool Player::CollectGold(Gold& g)
 {
 	Rectangle player = { position.x, position.y, size, size };
 	if (CheckCollisionRecs(player, g.GetGoldCollider()))
-	{
 		return true;
-	}
 	else
-	{
 		return false;
-	}
+}
+
+bool Player::CollidesWithEnemy(Enemy& e)
+{
+	Rectangle player = { position.x, position.y, size, size };
+	//if (CheckCollisionRecs(player, e.GetEnemyCollider()))
+	//	return true;
+	//else
+		return false;
 }

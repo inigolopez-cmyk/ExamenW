@@ -1,14 +1,20 @@
 #pragma once
 #include <raylib.h>
 #include <vector>
+//GAMEMANAGER
+
+//Tiles
 #include "Tile.h"
 #include "Brick.h"
 #include "Wall.h"
 #include "Stair.h"
+//Characters
 #include "Character.h"
 #include "Player.h"
 #include "Enemy.h"
+//Interactables
 #include "Gold.h"
+//UI
 #include "UpdateUI.h"
 
 class Game

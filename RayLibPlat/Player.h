@@ -1,5 +1,6 @@
 #pragma once
 #include "Character.h"
+#include "Enemy.h"
 #include "Gold.h"
 #include "UpdateUI.h"
 
@@ -7,6 +8,7 @@ class Player :
     public Character
 {
 private:
+    int lives;
 
 public:
     Player(Vector2 pos, float s);
@@ -14,5 +16,6 @@ public:
 
     void Update();
     bool CollectGold(Gold& g);
+    bool CollidesWithEnemy(Enemy& e);
 };
 

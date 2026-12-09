@@ -100,7 +100,7 @@ void Game::Draw()
         }
 
         DrawText(UI.GetLifesText(), 20, 20, 30, BLACK);
-        DrawText(UI.GetScoreText(), 400, 20, 30, BLACK);
+        DrawText(UI.GetScoreText(), 650, 20, 30, BLACK);
     }
     else
     {
