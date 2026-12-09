@@ -2,12 +2,19 @@
 
 UpdateUI::UpdateUI()
 {
+	lifes = 3;
+	AddLifes(3);
 	score = 0;
 	AddScore(0);
 }
 
 UpdateUI::~UpdateUI()
 {
+}
+
+void UpdateUI::AddLifes(int value)
+{
+	lifesText = "Lifes: " + std::to_string(lifes);
 }
 
 void UpdateUI::AddScore(int value)

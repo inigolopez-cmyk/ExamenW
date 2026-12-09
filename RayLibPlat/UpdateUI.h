@@ -10,10 +10,14 @@ private:
 	int score;
 	std::string scoreText;
 
+	int lifes;
+	std::string lifesText;
+
 public:
 	UpdateUI();
 	~UpdateUI();
 
+	void AddLifes(int value);
 	void AddScore(int value);
 
 	void OpenVictory();
@@ -21,6 +25,7 @@ public:
 	void RestartGame();
 	void QuitGame();
 
+	const char* GetLifesText() const { return lifesText.c_str(); }
 	const char* GetScoreText() const { return scoreText.c_str(); }
 };
 
