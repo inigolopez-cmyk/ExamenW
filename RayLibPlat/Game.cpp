@@ -8,7 +8,7 @@ Game::Game()
     InitWindow(screenWidth, screenHeight, "Plat");
     SetTargetFPS(30);
     player = new Player({ 50,100 }, hSize);
-    enemy1 = new Enemy({ 200, 100 }, hSize);
+    //enemy1 = new Enemy({ 200, 100 }, hSize);
 }
 
 Game::~Game()
@@ -58,6 +58,7 @@ void Game::InitGame()
     coins.push_back(new Gold(500, 405, hSize));
     coins.push_back(new Gold(700, 405, hSize));
 
+    enemies.push_back(new Enemy({700, 405}, hSize));
 }
 
 void Game::Update()
@@ -69,7 +70,7 @@ void Game::Update()
 
 
     player->ResetFlags();
-    enemy1->ResetFlags();
+    //enemy1->ResetFlags();
 
     if (IsKeyPressed(KEY_SPACE))
         runGame = true;
@@ -84,13 +85,13 @@ void Game::Draw()
         ClearBackground(DARKBLUE);
 
         player->Draw();
-        enemy1->Draw();
+        //enemy1->Draw();
 
 
         for (auto i : map) //auto checa que tipo de variable es y la guarda
         {
             player->Collision(*i);
-            enemy1->Collision(*i);
+            //enemy1->Collision(*i);
             i->Draw();
         }
 
@@ -101,6 +102,16 @@ void Game::Draw()
             {
                 temp->SetIsActive(false);
                 UI.AddScore(10);
+            }
+        }
+
+        for (auto temp : enemies)
+        {
+            temp->Draw();
+            if (player->CollidesWithEnemy(*temp))
+            {
+                temp->SetIsActive(true);
+                UI.AddLifes(1);
             }
         }
 

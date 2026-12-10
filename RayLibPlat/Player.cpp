@@ -57,6 +57,6 @@ bool Player::CollidesWithEnemy(Enemy& e)
 		if (CheckCollisionRecs(player, e.GetEnemyCollider()))
 			return true;
 	}
-	else
+		else
 		return false;
 }

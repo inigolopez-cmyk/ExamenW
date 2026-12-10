@@ -5,7 +5,7 @@
 Enemy::Enemy(Vector2 pos, float s) :
 	Character(pos, s)
 {
-    EnemyState state = EnemyState::Chasing;
+	isActive = true;
 }
 
 Enemy::~Enemy()
@@ -14,22 +14,26 @@ Enemy::~Enemy()
 
 void Enemy::Update(Vector2 target, float nearestStairX, float dt)
 {
-    EnemyState state = EnemyState::Chasing;;
+	isActive = true;
+    if (isGrounded || isInStairs)
+	{
+		if (velocity.x > 0)  velocity.x -= moveSpeed;
+		if (velocity.x < 0)  velocity.x += moveSpeed;
+	}
 
-    velocity.x = 0;
+	if (isInStairs)
+	{
+		velocity.y = 0;
+		if (velocity.y > 0)  velocity.y = -moveSpeed;
+		if (velocity.y > 0)  velocity.y = moveSpeed;
+	}
+	else
+	{
+		velocity.y += gravity;
+	}
 
-    switch (state)
-    {
-    case EnemyState::Chasing:
-        break;
-    case EnemyState::Falling:
-        break;
-    case EnemyState::Trapped:
-        break;
-    }
-
-    position.x += velocity.x;
-    position.y += velocity.y;
+	position.y += velocity.y;
+	position.x += velocity.x;
 }
 
 Rectangle Enemy::GetEnemyCollider()
@@ -46,4 +50,3 @@ void Enemy::SetIsActive(bool value)
 {
 	this->isActive = value;
 }
-

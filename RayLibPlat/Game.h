@@ -25,9 +25,10 @@ private:
 	const int screenHeight = 600;
 	Vector2 playerPos;
 	Player* player;
-	Enemy* enemy1;
+	//Enemy* enemy1;
 	std::vector<Tile*> map;
 	std::vector<Gold*> coins;
+	std::vector<Enemy*> enemies;
 
 	UpdateUI UI;
 

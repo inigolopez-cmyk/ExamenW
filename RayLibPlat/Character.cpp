@@ -50,13 +50,11 @@ void Character::Collision(Tile& t)
 					{
 						position.x = t.GetBoxCollider().x - size;
 						velocity.x = 0;
-						isGrounded = true;
 					}
 					else if (velocity.x < 0) 
 					{
 						position.x = t.GetBoxCollider().x + size;
 						velocity.x = 0;
-						isGrounded = true;					
 					}
 
 					if (velocity.y > 0) 

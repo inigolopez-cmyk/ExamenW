@@ -5,15 +5,6 @@ class Enemy :
     public Character
 {
 private:
-    enum class EnemyState
-    {
-        Chasing,
-        Falling,
-        Trapped
-    };
-
-    EnemyState state = EnemyState::Chasing;;
-
     Rectangle enemyCollider;
     bool isActive = false;
 
@@ -25,6 +16,6 @@ public:
     Rectangle GetEnemyCollider();
     bool GetIsActive();
     void SetIsActive(bool value);
-    float NearestStairX(Vector2 from);
 
+    //void move();
 };
