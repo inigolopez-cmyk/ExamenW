@@ -33,11 +33,6 @@ void Player::Update()
 		velocity.y += gravity;
 	}
 
-	if (wasInStairs && !isInStairs)
-		velocity.y = 0;
-	wasInStairs = isInStairs;
-
-
 	position.y += velocity.y;
 	position.x += velocity.x;
 }
@@ -45,8 +40,11 @@ void Player::Update()
 bool Player::CollectGold(Gold& g)
 {
 	Rectangle player = { position.x, position.y, size, size };
-	if (CheckCollisionRecs(player, g.GetGoldCollider()))
-		return true;
+	if (g.GetIsActive())
+	{
+		if (CheckCollisionRecs(player, g.GetGoldCollider()))
+			return true;
+	}
 	else
 		return false;
 }
@@ -54,8 +52,11 @@ bool Player::CollectGold(Gold& g)
 bool Player::CollidesWithEnemy(Enemy& e)
 {
 	Rectangle player = { position.x, position.y, size, size };
-	//if (CheckCollisionRecs(player, e.GetEnemyCollider()))
-	//	return true;
-	//else
+	if (e.GetIsActive())
+	{
+		if (CheckCollisionRecs(player, e.GetEnemyCollider()))
+			return true;
+	}
+	else
 		return false;
 }

@@ -18,7 +18,6 @@ protected:
 	bool isOnWall = false;
 	bool isOnBrick = false;
 	bool isInStairs = false;
-	bool wasInStairs = false;
 
 	bool isAlive = true;
 
@@ -29,6 +28,8 @@ public:
 	void Update();
 	void Draw();
 	void Collision(Tile& t);
+	
+	Vector2 GetPosition() const { return position; }
 
 	void ResetFlags()
 	{
@@ -37,10 +38,6 @@ public:
 		isInStairs = false;
 		isOnBrick = false;
 	};
-
-	float GetSize() { return size; }
-
-	void SetSize(int s) { size = s; }
 
 };
 

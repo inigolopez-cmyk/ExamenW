@@ -8,7 +8,7 @@ Game::Game()
     InitWindow(screenWidth, screenHeight, "Plat");
     SetTargetFPS(30);
     player = new Player({ 50,100 }, hSize);
-    enemy1 = new Enemy({ 50, 100 }, hSize);
+    enemy1 = new Enemy({ 200, 100 }, hSize);
 }
 
 Game::~Game()
@@ -54,18 +54,22 @@ void Game::InitGame()
     }
 
     //Gold
-    coins.push_back(new Gold(400, 475, hSize));
-    coins.push_back(new Gold(500, 475, hSize));
-    coins.push_back(new Gold(775, 475, hSize));
+    coins.push_back(new Gold(400, 405, hSize));
+    coins.push_back(new Gold(500, 405, hSize));
+    coins.push_back(new Gold(700, 405, hSize));
 
 }
 
 void Game::Update()
 {
     if (runGame == true)
+    {
         player->Update();
+    }
+
 
     player->ResetFlags();
+    enemy1->ResetFlags();
 
     if (IsKeyPressed(KEY_SPACE))
         runGame = true;
@@ -86,6 +90,7 @@ void Game::Draw()
         for (auto i : map) //auto checa que tipo de variable es y la guarda
         {
             player->Collision(*i);
+            enemy1->Collision(*i);
             i->Draw();
         }
 

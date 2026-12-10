@@ -8,12 +8,11 @@ class Player :
     public Character
 {
 private:
-    int lives;
 
 public:
     Player(Vector2 pos, float s);
     ~Player();
-
+    
     void Update();
     bool CollectGold(Gold& g);
     bool CollidesWithEnemy(Enemy& e);

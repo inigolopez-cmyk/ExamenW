@@ -43,6 +43,5 @@ public:
 	void Update();
 	void Draw();
 	bool IsPlaying() { return WindowShouldClose(); }
-
 };
 

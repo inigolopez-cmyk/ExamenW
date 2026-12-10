@@ -5,21 +5,31 @@
 Enemy::Enemy(Vector2 pos, float s) :
 	Character(pos, s)
 {
-
+    EnemyState state = EnemyState::Chasing;
 }
 
 Enemy::~Enemy()
 {
 }
 
-void Enemy::Update()
+void Enemy::Update(Vector2 target, float nearestStairX, float dt)
 {
+    EnemyState state = EnemyState::Chasing;;
 
-}
+    velocity.x = 0;
 
-Rectangle Enemy::GetEnemyCollider()
-{
-	return Rectangle();
+    switch (state)
+    {
+    case EnemyState::Chasing:
+        break;
+    case EnemyState::Falling:
+        break;
+    case EnemyState::Trapped:
+        break;
+    }
+
+    position.x += velocity.x;
+    position.y += velocity.y;
 }
 
 Rectangle Enemy::GetEnemyCollider()
