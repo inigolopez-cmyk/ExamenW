@@ -5,4 +5,3 @@ D:\2ndo Trimestre\POO\RayLibPlat\RayLibPlat-Warcos-main\RayLibPlat-Warcos-main\x
 D:\2ndo Trimestre\POO\RayLibPlat\RayLibPlat-Warcos-main\RayLibPlat-Warcos-main\x64\Debug\glfw3.dll
 C:\Github SAE\ExamenW\x64\Debug\raylib.dll
 C:\Github SAE\ExamenW\x64\Debug\glfw3.dll
-C:\Github SAE\ExamenW\RayLibPlat\x64\Debug\RayLibPl.85D0DD75.Up2Date

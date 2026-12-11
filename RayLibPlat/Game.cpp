@@ -4,10 +4,10 @@
 
 Game::Game()
 {
-    hSize = 20.0;
+    cSize = 20.0;
     InitWindow(screenWidth, screenHeight, "Plat");
     SetTargetFPS(30);
-    player = new Player({ 50,100 }, hSize);
+    player = new Player({ 50,100 }, cSize);
 }
 
 Game::~Game()
@@ -21,46 +21,46 @@ void Game::InitGame()
     //BRICK
     for (int i = 0; i < 50; i++)
     {
-        map.push_back(new Brick(i * 20, 425, hSize));
+        map.push_back(new Brick(i * cSize, 425, cSize));
     }
 
     //DOWN-WALL
     for (int i = 0; i < 50; i++)
     {
-        map.push_back(new Wall(i * 20, 575, hSize));
+        map.push_back(new Wall(i * cSize, 575, cSize));
     }
 
     //UP-WALL
     for (int i = 0; i < 50; i++)
     {
-        map.push_back(new Wall(i * 20, 0, hSize));
+        map.push_back(new Wall(i * cSize, 0, cSize));
     }
 
     //LEFT-WALL
     for (int i = 0; i < 50; i++)
     {
-        map.push_back(new Wall(775, i * 25, vSize));
+        map.push_back(new Wall(775, i * cSize, cSize));
     }
 
     //RIGHT-WALL
     for (int i = 0; i < 50; i++)
     {
-        map.push_back(new Wall(0, i * 25, vSize));
+        map.push_back(new Wall(0, i * cSize, cSize));
     }
 
     //Stair
     for (int i = 0; i < 50; i++)
     {
-        map.push_back(new Stair(200, i * 9, hSize));
+        map.push_back(new Stair(200, i * 9, cSize));
     }
 
     //Gold
-    coins.push_back(new Gold(400, 405, hSize));
-    coins.push_back(new Gold(500, 405, hSize));
-    coins.push_back(new Gold(700, 405, hSize));
+    coins.push_back(new Gold(400, 405, cSize));
+    coins.push_back(new Gold(500, 405, cSize));
+    coins.push_back(new Gold(700, 405, cSize));
 
     //Enemies
-    enemies.push_back(new Enemy({700, 405}, hSize));
+    enemies.push_back(new Enemy({700, 405}, cSize));
 }
 
 void Game::Update()
@@ -74,8 +74,6 @@ void Game::Update()
 
     player->ResetFlags();
     for (auto e : enemies) e->ResetFlags();
-    //enemy1->ResetFlags();
-
 
     if (IsKeyPressed(KEY_SPACE))
         runGame = true;
@@ -134,12 +132,12 @@ void Game::Draw()
     else if (UI.GetLifes() <= 0)
     {
         ClearBackground(BLACK);
-        DrawText("Game OVER", 40, 40, 40, RED);
+        DrawText("GAME OVER", 40, 40, 40, RED);
     }
     else if (UI.GetScore() >= 30)
     {
         ClearBackground(BLACK);
-        DrawText("Victory", 40, 40, 40, YELLOW);
+        DrawText("VICTORY", 40, 40, 40, YELLOW);
     }
     else
     {

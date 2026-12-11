@@ -24,17 +24,15 @@ private:
 	const int screenWidth = 800;
 	const int screenHeight = 600;
 	Vector2 playerPos;
+	float cSize = 20.0f;
 	Player* player;
 	std::vector<Tile*> map;
 	std::vector<Gold*> coins;
 	std::vector<Enemy*> enemies;
 
 	UpdateUI UI;
-
-	float hSize = 20.0f;
-	float vSize = 25.0f;
-
 	bool runGame = false;
+
 public:
 	Game();
 	~Game();

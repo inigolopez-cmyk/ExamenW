@@ -34,12 +34,14 @@ void Character::Collision(Tile& t)
 		{
 			if (CheckCollisionRecs(player, t.GetBoxCollider()))
 			{
-				position.y = t.GetPosition().y - 20;
+				position.y = t.GetPosition().y - size;
 				velocity.y = 0;
 				isGrounded = true;
 				isOnBrick = true;
 			}
 		}
+		else
+			return;
 		break;
 	case TileType::Wall:
 		if (t.GetIsActive())

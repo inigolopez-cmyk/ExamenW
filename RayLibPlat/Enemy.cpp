@@ -41,7 +41,6 @@ void Enemy::Update()
 	position.x += velocity.x;
 
 	enemyCollider = { position.x, position.y, size, size };
-
 }
 
 Rectangle Enemy::GetEnemyCollider()
