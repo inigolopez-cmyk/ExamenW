@@ -12,20 +12,25 @@ Enemy::~Enemy()
 {
 }
 
-void Enemy::Update(Vector2 target, float nearestStairX, float dt)
+void Enemy::Draw()
 {
-	isActive = true;
-    if (isGrounded || isInStairs)
+	DrawRectangle(position.x, position.y, size, size, RED);
+}
+
+void Enemy::Update()
+{
+	if (isOnWall) direction *= -1;
+
+	velocity.x = 0;
+
+	if (isGrounded || isInStairs)
 	{
-		if (velocity.x > 0)  velocity.x -= moveSpeed;
-		if (velocity.x < 0)  velocity.x += moveSpeed;
+		velocity.x = moveSpeed * direction;
 	}
 
 	if (isInStairs)
 	{
 		velocity.y = 0;
-		if (velocity.y > 0)  velocity.y = -moveSpeed;
-		if (velocity.y > 0)  velocity.y = moveSpeed;
 	}
 	else
 	{
@@ -34,6 +39,9 @@ void Enemy::Update(Vector2 target, float nearestStairX, float dt)
 
 	position.y += velocity.y;
 	position.x += velocity.x;
+
+	enemyCollider = { position.x, position.y, size, size };
+
 }
 
 Rectangle Enemy::GetEnemyCollider()

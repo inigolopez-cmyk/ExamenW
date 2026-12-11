@@ -8,7 +8,6 @@ Game::Game()
     InitWindow(screenWidth, screenHeight, "Plat");
     SetTargetFPS(30);
     player = new Player({ 50,100 }, hSize);
-    //enemy1 = new Enemy({ 200, 100 }, hSize);
 }
 
 Game::~Game()
@@ -18,6 +17,8 @@ Game::~Game()
 void Game::InitGame()
 {
     playerPos = { (float)screenWidth / 2,(float)screenWidth / 2 };
+
+    //BRICK
     for (int i = 0; i < 50; i++)
     {
         map.push_back(new Brick(i * 20, 425, hSize));
@@ -58,19 +59,23 @@ void Game::InitGame()
     coins.push_back(new Gold(500, 405, hSize));
     coins.push_back(new Gold(700, 405, hSize));
 
+    //Enemies
     enemies.push_back(new Enemy({700, 405}, hSize));
 }
 
 void Game::Update()
 {
+
     if (runGame == true)
     {
         player->Update();
+        for (auto e : enemies) e->Update();
     }
 
-
     player->ResetFlags();
+    for (auto e : enemies) e->ResetFlags();
     //enemy1->ResetFlags();
+
 
     if (IsKeyPressed(KEY_SPACE))
         runGame = true;
@@ -84,16 +89,19 @@ void Game::Draw()
 
         ClearBackground(DARKBLUE);
 
-        player->Draw();
-        //enemy1->Draw();
-
+        if (hitCooldown == 0 || (hitCooldown / 4) % 2 == 0)
+            player->Draw();
 
         for (auto i : map) //auto checa que tipo de variable es y la guarda
         {
             player->Collision(*i);
-            //enemy1->Collision(*i);
+            for (auto e : enemies) e->Collision(*i);
             i->Draw();
         }
+
+        if (hitCooldown > 0) 
+            hitCooldown--;
+
 
         for (auto temp : coins)
         {
@@ -108,10 +116,10 @@ void Game::Draw()
         for (auto temp : enemies)
         {
             temp->Draw();
-            if (player->CollidesWithEnemy(*temp))
+            if (hitCooldown == 0 && player->CollidesWithEnemy(*temp))
             {
-                temp->SetIsActive(true);
                 UI.AddLifes(1);
+                hitCooldown = 60; 
             }
         }
 

@@ -7,15 +7,15 @@ class Enemy :
 private:
     Rectangle enemyCollider;
     bool isActive = false;
+    int direction = 1;
 
 public:
     Enemy(Vector2 pos, float s);
     ~Enemy();
-
-    void Update(Vector2 target, float nearestStairX, float dt);
+    
+    void Draw();
+    void Update();
     Rectangle GetEnemyCollider();
     bool GetIsActive();
     void SetIsActive(bool value);
-
-    //void move();
 };

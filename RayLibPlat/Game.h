@@ -1,8 +1,7 @@
+//GAMEMANAGER
 #pragma once
 #include <raylib.h>
 #include <vector>
-//GAMEMANAGER
-
 //Tiles
 #include "Tile.h"
 #include "Brick.h"
@@ -21,11 +20,11 @@ class Game
 {
 private:
 	bool playing = false;
+	int hitCooldown = 0;
 	const int screenWidth = 800;
 	const int screenHeight = 600;
 	Vector2 playerPos;
 	Player* player;
-	//Enemy* enemy1;
 	std::vector<Tile*> map;
 	std::vector<Gold*> coins;
 	std::vector<Enemy*> enemies;
