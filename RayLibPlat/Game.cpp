@@ -125,14 +125,29 @@ void Game::Draw()
 
         DrawText(UI.GetLifesText(), 20, 20, 30, BLACK);
         DrawText(UI.GetScoreText(), 650, 20, 30, BLACK);
+
+        if (UI.GetLifes() <= 0 || UI.GetScore() >= 30)
+        {
+            runGame = false;
+        }
+    }
+    else if (UI.GetLifes() <= 0)
+    {
+        ClearBackground(BLACK);
+        DrawText("Game OVER", 40, 40, 40, RED);
+    }
+    else if (UI.GetScore() >= 30)
+    {
+        ClearBackground(BLACK);
+        DrawText("Victory", 40, 40, 40, YELLOW);
     }
     else
     {
         BeginDrawing();
-        ClearBackground(DARKBLUE);
-        DrawText("LOAD RUNNER", 350, 300, 25, BLACK);
+        ClearBackground(BLACK);
+        DrawText("LOAD RUNNER", 350, 300, 25, WHITE);
 
-        DrawText("PRESS SPACE TO START", 300, 400, 20, BLACK);
+        DrawText("PRESS SPACE TO START", 300, 400, 20, WHITE);
     }
 
     EndDrawing();

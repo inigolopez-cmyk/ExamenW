@@ -24,7 +24,9 @@ public:
 	void RestartGame();
 	void QuitGame();
 
-	const char* GetLifesText() const { return lifesText.c_str(); }
+	int GetLifes() { return lifes;  }
+	const char* GetLifesText() const { return lifesText.c_str(); } 
+	int GetScore() { return score;  }
 	const char* GetScoreText() const { return scoreText.c_str(); }
 };
 

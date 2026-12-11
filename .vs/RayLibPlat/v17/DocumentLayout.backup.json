@@ -11,6 +11,18 @@
       "RelativeMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|solutionrelative:RayLibPlat\\Game.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|C:\\Github SAE\\ExamenW\\RayLibPlat\\UpdateUI.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|solutionrelative:RayLibPlat\\UpdateUI.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|C:\\Github SAE\\ExamenW\\RayLibPlat\\Character.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|solutionrelative:RayLibPlat\\Character.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|C:\\Github SAE\\ExamenW\\RayLibPlat\\Enemy.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|solutionrelative:RayLibPlat\\Enemy.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|C:\\Github SAE\\ExamenW\\RayLibPlat\\Enemy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|solutionrelative:RayLibPlat\\Enemy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
@@ -19,16 +31,8 @@
       "RelativeMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|solutionrelative:RayLibPlat\\Character.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|C:\\Github SAE\\ExamenW\\RayLibPlat\\Enemy.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|solutionrelative:RayLibPlat\\Enemy.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|C:\\Github SAE\\ExamenW\\RayLibPlat\\Player.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|solutionrelative:RayLibPlat\\Player.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|C:\\Github SAE\\ExamenW\\RayLibPlat\\Character.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|solutionrelative:RayLibPlat\\Character.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DAF4BDC1-2F81-43B6-AEE8-88EE5B9D1399}|RayLibPlat\\RayLibPlat.vcxproj|C:\\Github SAE\\ExamenW\\RayLibPlat\\Tile.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -50,21 +54,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 312,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Player.cpp",
-              "DocumentMoniker": "C:\\Github SAE\\ExamenW\\RayLibPlat\\Player.cpp",
-              "RelativeDocumentMoniker": "RayLibPlat\\Player.cpp",
-              "ToolTip": "C:\\Github SAE\\ExamenW\\RayLibPlat\\Player.cpp",
-              "RelativeToolTip": "RayLibPlat\\Player.cpp",
-              "ViewState": "AgIAACcAAAAAAAAAAAAAADsAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-12-10T03:51:35.51Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -73,7 +64,7 @@
               "RelativeDocumentMoniker": "RayLibPlat\\Game.cpp",
               "ToolTip": "C:\\Github SAE\\ExamenW\\RayLibPlat\\Game.cpp",
               "RelativeToolTip": "RayLibPlat\\Game.cpp",
-              "ViewState": "AgIAAGMAAAAAAAAAAAAAwHcAAAAiAAAAAAAAAA==",
+              "ViewState": "AgIAAIAAAAAAAAAAAAAAAJcAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-11-27T16:12:30.968Z",
               "EditorCaption": ""
@@ -88,21 +79,32 @@
               "RelativeToolTip": "RayLibPlat\\Enemy.cpp",
               "ViewState": "AgIAACYAAAAAAAAAAAAkwCoAAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2026-12-09T16:27:13.427Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-09T16:27:13.427Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 3,
               "Title": "Character.cpp",
               "DocumentMoniker": "C:\\Github SAE\\ExamenW\\RayLibPlat\\Character.cpp",
               "RelativeDocumentMoniker": "RayLibPlat\\Character.cpp",
               "ToolTip": "C:\\Github SAE\\ExamenW\\RayLibPlat\\Character.cpp",
               "RelativeToolTip": "RayLibPlat\\Character.cpp",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAAAFAAAAAzAAAAAAAAAA==",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAAAFAAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-10T17:33:30.976Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Player.cpp",
+              "DocumentMoniker": "C:\\Github SAE\\ExamenW\\RayLibPlat\\Player.cpp",
+              "RelativeDocumentMoniker": "RayLibPlat\\Player.cpp",
+              "ToolTip": "C:\\Github SAE\\ExamenW\\RayLibPlat\\Player.cpp",
+              "RelativeToolTip": "RayLibPlat\\Player.cpp",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAADsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-12-10T03:51:35.51Z"
             }
           ]
         },
@@ -118,14 +120,27 @@
               "RelativeDocumentMoniker": "RayLibPlat\\Game.h",
               "ToolTip": "C:\\Github SAE\\ExamenW\\RayLibPlat\\Game.h",
               "RelativeToolTip": "RayLibPlat\\Game.h",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAABYAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAACkAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-12-07T16:18:38.751Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 2,
+              "Title": "UpdateUI.h",
+              "DocumentMoniker": "C:\\Github SAE\\ExamenW\\RayLibPlat\\UpdateUI.h",
+              "RelativeDocumentMoniker": "RayLibPlat\\UpdateUI.h",
+              "ToolTip": "C:\\Github SAE\\ExamenW\\RayLibPlat\\UpdateUI.h",
+              "RelativeToolTip": "RayLibPlat\\UpdateUI.h",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABwAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2026-12-11T15:02:39.799Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "Gold.h",
               "DocumentMoniker": "C:\\Github SAE\\ExamenW\\RayLibPlat\\Gold.h",
               "RelativeDocumentMoniker": "RayLibPlat\\Gold.h",
@@ -137,7 +152,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "Enemy.h",
               "DocumentMoniker": "C:\\Github SAE\\ExamenW\\RayLibPlat\\Enemy.h",
               "RelativeDocumentMoniker": "RayLibPlat\\Enemy.h",
@@ -145,12 +160,11 @@
               "RelativeToolTip": "RayLibPlat\\Enemy.h",
               "ViewState": "AgIAAAMAAAAAAAAAAAAAABAAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-12-09T16:21:37.904Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-09T16:21:37.904Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 6,
               "Title": "Character.h",
               "DocumentMoniker": "C:\\Github SAE\\ExamenW\\RayLibPlat\\Character.h",
               "RelativeDocumentMoniker": "RayLibPlat\\Character.h",
@@ -158,12 +172,11 @@
               "RelativeToolTip": "RayLibPlat\\Character.h",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2026-11-27T16:12:45.275Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-27T16:12:45.275Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "Tile.h",
               "DocumentMoniker": "C:\\Github SAE\\ExamenW\\RayLibPlat\\Tile.h",
               "RelativeDocumentMoniker": "RayLibPlat\\Tile.h",
@@ -175,7 +188,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "Player.h",
               "DocumentMoniker": "C:\\Github SAE\\ExamenW\\RayLibPlat\\Player.h",
               "RelativeDocumentMoniker": "RayLibPlat\\Player.h",
