@@ -1,4 +1,7 @@
-﻿  Player.cpp
-C:\Github SAE\ExamenW\RayLibPlat\Player.cpp(51,1): warning C4715: 'Player::CollectGold': no todas las rutas de acceso de control devuelven un valor
-C:\Github SAE\ExamenW\RayLibPlat\Player.cpp(63,1): warning C4715: 'Player::CollidesWithEnemy': no todas las rutas de acceso de control devuelven un valor
+﻿  Game.cpp
+C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(30,40): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
+C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(31,40): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
+C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(36,40): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
+  RayLibPlat.cpp
+  Generando código...
   RayLibPlat.vcxproj -> C:\Github SAE\ExamenW\x64\Debug\RayLibPlat.exe

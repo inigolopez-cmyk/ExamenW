@@ -18,50 +18,31 @@ void Game::InitGame()
 {
     playerPos = { (float)screenWidth / 2,(float)screenWidth / 2 };
 
-    // BRICK
-    for (int i = 0; i < 50; i++)
-    {
-        map.push_back(new Brick(i * cSize, 420, cSize));
-        map.push_back(new Brick(i * cSize, 400, cSize));
-    }
-
-    // DOWN-WALL
-    for (int i = 0; i < 50; i++)
-    {
-        map.push_back(new Wall(i * cSize, 580, cSize));
-    }
-
-    // UP-WALL
+    //Tiles
     for (int i = 0; i < 50; i++)
     {
         map.push_back(new Wall(i * cSize, 0, cSize));
-    }
-
-    // LEFT-WALL
-    for (int i = 0; i < 50; i++)
-    {
+        map.push_back(new Wall(i * cSize, 420, cSize));
         map.push_back(new Wall(780, i * cSize, cSize));
-    }
-
-    // RIGHT-WALL
-    for (int i = 0; i < 50; i++)
-    {
         map.push_back(new Wall(0, i * cSize, cSize));
-    }
 
-    // STAIR
-    for (int i = 0; i < 50; i++)
-    {
+
+        map.push_back(new Stair(200, i * 9, cSize));
+        map.push_back(new Stair(400, i * 5, cSize));
+
+        map.push_back(new Brick(i * cSize, 400, cSize));
+        map.push_back(new Brick(i * cSize, 440, cSize));
+
         map.push_back(new Stair(200, i * 9, cSize));
     }
 
     // GOLD
-    coins.push_back(new Gold(400, 405, cSize));
-    coins.push_back(new Gold(500, 405, cSize));
-    coins.push_back(new Gold(700, 405, cSize));
+    coins.push_back(new Gold(400, 380, cSize));
+    coins.push_back(new Gold(500, 380, cSize));
+    coins.push_back(new Gold(720, 380, cSize));
 
     // ENEMIES
-    //enemies.push_back(new Enemy({700, 405}, cSize));
+    enemies.push_back(new Enemy({700, 380}, cSize));
 }
 
 void Game::Update()
@@ -134,7 +115,7 @@ void Game::Draw()
         DrawText(UI.GetScoreText(), 650, 20, 30, BLACK);
         
         // Condicional que rompe el runGame == True
-        if (UI.GetLifes() <= 0 || UI.GetScore() >= 30)
+        if (UI.GetLifes() <= 0 || UI.GetScore() >= 30) // Esto es muy burdo un for each coins in map sería mejor
         {
             runGame = false;
         }

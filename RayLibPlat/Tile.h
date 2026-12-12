@@ -1,10 +1,9 @@
 #pragma once
 #include "raylib.h"
 enum class TileType {
-	Brick, //0 El interesante es el unico que tiene variable 
+	Brick, //0
 	Wall, //1 
 	Stair, //2
-	// Wall y Stair en su clase son casi la misma cosa
 };
 
 class Tile

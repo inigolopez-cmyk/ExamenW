@@ -1,3 +1,9 @@
+/* NOTAS
+Hay un bug en el cual el enemigo luego al runear, las collisions
+se apagan. A veces pasa a veces no
+:(
+*/
+
 #pragma once
 #include <raylib.h>
 #include <vector>

@@ -13,5 +13,5 @@ Stair::~Stair()
 void Stair::Draw() const
 {
 	Color transparentColor = Fade(GREEN, 0.1f);
-	DrawRectangle(position.x, position.y, size, size, transparentColor);
+	DrawRectangle(position.x, position.y, size, size, transparentColor); // Para que la apariencia sea única
 }
