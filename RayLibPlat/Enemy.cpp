@@ -19,7 +19,9 @@ void Enemy::Draw()
 
 void Enemy::Update()
 {
-	if (isOnWall) direction *= -1;
+	// Es lo mismo que el player en escencia sólo necesito que interactue con el entorno 
+
+	if (isOnWall) direction *= -1; // Flipea al enemigo, con ayuda de los poderosos booleanos
 
 	velocity.x = 0;
 
@@ -40,7 +42,7 @@ void Enemy::Update()
 	position.y += velocity.y;
 	position.x += velocity.x;
 
-	enemyCollider = { position.x, position.y, size, size };
+	enemyCollider = { position.x, position.y, size, size }; // Y también hay que actualizar el collider, si no se va al vacío
 }
 
 Rectangle Enemy::GetEnemyCollider()

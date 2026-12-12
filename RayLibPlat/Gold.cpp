@@ -22,6 +22,7 @@ void Gold::Update()
 {
 }
 
+// Funciones de gold cuya lógica se reutiliza para los Enemy
 Rectangle Gold::GetGoldCollider()
 {
 	return goldCollider;

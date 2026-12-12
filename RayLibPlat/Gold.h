@@ -4,7 +4,7 @@ class Gold
 {
 private:
 	Vector2 position;
-	float size;
+	float size; // No puedo enfatizar lo importante que es este float
 	Rectangle goldCollider;
 	bool isActive = true;
 
@@ -15,8 +15,9 @@ public:
 
 	void Draw();
 	void Update();
-	Rectangle GetGoldCollider();
 
+	// Funciones de gold cuya lógica se reutiliza para los Enemy
+	Rectangle GetGoldCollider();
 	bool GetIsActive();
 	void SetIsActive(bool value);
 };

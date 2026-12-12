@@ -11,8 +11,14 @@ Character::~Character()
 
 void Character::Update()
 {
-	velocity.y += gravity;
+	// Similar a la reset flags no se si sea redundante pero no quiero que crashee
+	isGrounded = false;
+	isOnBrick = false;
+	isOnWall = false;
+	isInStairs = false;
 
+	// El movimiento básico de los characters
+	velocity.y += gravity;
 
 	position.y += velocity.y;
 	position.x += velocity.x;
@@ -38,44 +44,45 @@ void Character::Collision(Tile& t)
 				velocity.y = 0;
 				isGrounded = true;
 				isOnBrick = true;
+				//Se llaman los bools al final de cada condicional
 			}
 		}
 		else
 			return;
 		break;
 	case TileType::Wall:
-		if (t.GetIsActive())
+		if (!t.GetIsActive()) break;
+		if (CheckCollisionRecs(player, t.GetBoxCollider()))
+		{
+			Rectangle wall = t.GetBoxCollider();
+			Rectangle o = GetCollisionRec(player, wall); // el área solapada
+
+			if (o.width < o.height) // choque lateral: solo X
 			{
-				if (CheckCollisionRecs(player, t.GetBoxCollider()))
-				{
-					if (velocity.x > 0) 
-					{
-						position.x = t.GetBoxCollider().x - size;
-						velocity.x = 0;
-					}
-					else if (velocity.x < 0) 
-					{
-						position.x = t.GetBoxCollider().x + size;
-						velocity.x = 0;
-					}
+				if (velocity.x > 0)      
+					position.x = wall.x - size;
 
-					if (velocity.y > 0) 
-					{
-						position.y = t.GetBoxCollider().y - t.GetBoxCollider().height;
-						velocity.y = 0;
-						isGrounded = true;
-					}
-					else if (velocity.y < 0) 
-					{
-						position.y = t.GetBoxCollider().y + t.GetBoxCollider().height;
-						velocity.y = 0;
-						isGrounded = true;
-					}
-					isOnWall = true;
-				}
+				else if (velocity.x < 0) 
+					position.x = wall.x + wall.width;
+
+				velocity.x = 0;
 			}
+			else // choque vertical: solo Y
+			{
+				if (velocity.y > 0)
+				{
+					position.y = wall.y - size;
+					isGrounded = true;
+				}
 
+				else if (velocity.y < 0)
+					position.y = wall.y + wall.height;   
 
+				velocity.y = 0;
+			}
+			isOnWall = true;
+			//Se llaman los bools al final de cada condicional
+		}
 		break;
 	case TileType::Stair:
 		if (t.GetIsActive())
@@ -83,6 +90,7 @@ void Character::Collision(Tile& t)
 			if (CheckCollisionRecs(player, t.GetBoxCollider()))
 			{
 				isInStairs = true;
+				//Se llaman los bools al final de cada condicional
 			}
 		}
 		break;

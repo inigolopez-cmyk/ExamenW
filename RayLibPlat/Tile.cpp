@@ -5,7 +5,6 @@ Tile::Tile(float x, float y, float size)
 	this->position.x = x;
 	this->position.y = y;
 	this->size = size;
-	this->timer = 0;
 }
 
 Tile::~Tile()

@@ -4,7 +4,7 @@
 
 Game::Game()
 {
-    cSize = 20.0;
+    cSize = 20.0; // El tamaño de todas las clases con colliders. Los mayores problemas derivaron de tamaños desiguales
     InitWindow(screenWidth, screenHeight, "Plat");
     SetTargetFPS(30);
     player = new Player({ 50,100 }, cSize);
@@ -18,49 +18,49 @@ void Game::InitGame()
 {
     playerPos = { (float)screenWidth / 2,(float)screenWidth / 2 };
 
-    //BRICK
+    // BRICK
     for (int i = 0; i < 50; i++)
     {
         map.push_back(new Brick(i * cSize, 420, cSize));
         map.push_back(new Brick(i * cSize, 400, cSize));
     }
 
-    //DOWN-WALL
+    // DOWN-WALL
     for (int i = 0; i < 50; i++)
     {
         map.push_back(new Wall(i * cSize, 580, cSize));
     }
 
-    //UP-WALL
+    // UP-WALL
     for (int i = 0; i < 50; i++)
     {
         map.push_back(new Wall(i * cSize, 0, cSize));
     }
 
-    //LEFT-WALL
+    // LEFT-WALL
     for (int i = 0; i < 50; i++)
     {
         map.push_back(new Wall(780, i * cSize, cSize));
     }
 
-    //RIGHT-WALL
+    // RIGHT-WALL
     for (int i = 0; i < 50; i++)
     {
         map.push_back(new Wall(0, i * cSize, cSize));
     }
 
-    //Stair
+    // STAIR
     for (int i = 0; i < 50; i++)
     {
         map.push_back(new Stair(200, i * 9, cSize));
     }
 
-    //Gold
+    // GOLD
     coins.push_back(new Gold(400, 405, cSize));
     coins.push_back(new Gold(500, 405, cSize));
     coins.push_back(new Gold(700, 405, cSize));
 
-    //Enemies
+    // ENEMIES
     //enemies.push_back(new Enemy({700, 405}, cSize));
 }
 
@@ -76,12 +76,13 @@ void Game::Update()
     player->ResetFlags();
     for (auto e : enemies) e->ResetFlags();
 
-    if (IsKeyPressed(KEY_SPACE))
+    if (IsKeyPressed(KEY_SPACE)) // Desactiva la pantalla de inicio
         runGame = true;
 }
 
 void Game::Draw()
 {
+    // Creo que tal vez un switch sería mejor, me di cuenta muy tarde; F
 
     if (runGame == true)
     {
@@ -89,26 +90,26 @@ void Game::Draw()
         ClearBackground(DARKBLUE);
 
         if (hitCooldown == 0 || (hitCooldown / 4) % 2 == 0)
-            player->Draw();
+            player->Draw(); // Efecto de parpadeo al recibir daño
 
-        for (auto i : map) //auto checa que tipo de variable es y la guarda
+        for (auto i : map) // Auto checa que tipo de variable es y la guarda
         {
-            i->Update(GetFrameTime());
+            i->Update(GetFrameTime()); // Para que funcionen Dig()
 
             player->Collision(*i);
             for (auto e : enemies) e->Collision(*i);
 
-            if (i->GetType() == TileType::Brick && player->IsDiggingAt(*i))
+            if (i->GetType() == TileType::Brick && player->IsDiggingAt(*i)) // Llamar Dig()
                 static_cast<Brick*>(i)->Dig();
 
             i->Draw();
         }
 
-        if (hitCooldown > 0) 
+        if (hitCooldown > 0) // El timer que se activa al recibir daño
             hitCooldown--;
 
 
-        for (auto temp : coins)
+        for (auto temp : coins) // Collision con las coins
         {
             temp->Draw();
             if (player->CollectGold(*temp))
@@ -118,7 +119,7 @@ void Game::Draw()
             }
         }
 
-        for (auto temp : enemies)
+        for (auto temp : enemies) // Collision con los enemies
         {
             temp->Draw();
             if (hitCooldown == 0 && player->CollidesWithEnemy(*temp))
@@ -128,32 +129,34 @@ void Game::Draw()
             }
         }
 
+        // UI
         DrawText(UI.GetLifesText(), 20, 20, 30, BLACK);
         DrawText(UI.GetScoreText(), 650, 20, 30, BLACK);
-
+        
+        // Condicional que rompe el runGame == True
         if (UI.GetLifes() <= 0 || UI.GetScore() >= 30)
         {
             runGame = false;
         }
     }
-    else if (UI.GetLifes() <= 0)
+    else if (UI.GetLifes() <= 0) // Pantalla de derrota
     {
         ClearBackground(BLACK);
         DrawText("GAME OVER", 40, 40, 40, RED);
     }
-    else if (UI.GetScore() >= 30)
+    else if (UI.GetScore() >= 30) // Pantalla de victoria
     {
         ClearBackground(BLACK);
         DrawText("VICTORY", 40, 40, 40, YELLOW);
     }
-    else
+    else // Main Menu la escena por "default", por eso está BeginDrawing()
     {
         BeginDrawing();
         ClearBackground(BLACK);
-        DrawText("LOAD RUNNER", 350, 300, 25, WHITE);
+        DrawText("LOAD RUNNER", 250, 300, 25, WHITE);
 
-        DrawText("PRESS SPACE TO START", 300, 400, 20, WHITE);
+        DrawText("PRESS SPACE TO START", 250, 400, 20, WHITE);
     }
 
-    EndDrawing();
+    EndDrawing(); // Sin esto todo se rompe.
 }
