@@ -60,3 +60,17 @@ bool Player::CollidesWithEnemy(Enemy& e)
 	else
 		return false;
 }
+
+bool Player::IsDiggingAt(Tile& t)
+{
+	int dir = 0;
+	if (IsKeyPressed(KEY_Z)) dir = -1;
+	else if (IsKeyPressed(KEY_X)) dir = 1;
+	if (dir == 0) return false;
+
+	Vector2 target = {
+		position.x + size / 2 + dir * size,   // una casilla al lado
+		position.y + size + size / 2          // la fila de abajo
+	};
+	return CheckCollisionPointRec(target, t.GetBoxCollider());
+}

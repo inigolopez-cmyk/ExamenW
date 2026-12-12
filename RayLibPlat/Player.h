@@ -16,5 +16,7 @@ public:
     void Update();
     bool CollectGold(Gold& g);
     bool CollidesWithEnemy(Enemy& e);
+
+    bool IsDiggingAt(Tile& t);
 };
 

@@ -24,7 +24,7 @@ private:
 	const int screenWidth = 800;
 	const int screenHeight = 600;
 	Vector2 playerPos;
-	float cSize = 20.0f;
+	float cSize = 25.0f;
 	Player* player;
 	std::vector<Tile*> map;
 	std::vector<Gold*> coins;

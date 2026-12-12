@@ -1,1 +1,3 @@
-﻿  RayLibPlat.vcxproj -> C:\Github SAE\ExamenW\x64\Debug\RayLibPlat.exe
+﻿  Game.cpp
+C:\Github SAE\ExamenW\RayLibPlat\Game.cpp(55,40): warning C4244: 'argumento': conversión de 'int' a 'float'; posible pérdida de datos
+  RayLibPlat.vcxproj -> C:\Github SAE\ExamenW\x64\Debug\RayLibPlat.exe

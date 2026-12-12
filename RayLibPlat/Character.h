@@ -12,7 +12,7 @@ protected:
 	float gravity = .81f;
 	const float moveSpeed = 5.0f;
 	const float jumpForce = -2;
-	float size = 20.0f;
+	float size = 25.0f;
 
 	bool isGrounded = false;
 	bool isOnWall = false;

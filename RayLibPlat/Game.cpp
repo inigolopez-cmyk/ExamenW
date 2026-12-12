@@ -21,13 +21,14 @@ void Game::InitGame()
     //BRICK
     for (int i = 0; i < 50; i++)
     {
-        map.push_back(new Brick(i * cSize, 425, cSize));
+        map.push_back(new Brick(i * cSize, 420, cSize));
+        map.push_back(new Brick(i * cSize, 400, cSize));
     }
 
     //DOWN-WALL
     for (int i = 0; i < 50; i++)
     {
-        map.push_back(new Wall(i * cSize, 575, cSize));
+        map.push_back(new Wall(i * cSize, 580, cSize));
     }
 
     //UP-WALL
@@ -39,7 +40,7 @@ void Game::InitGame()
     //LEFT-WALL
     for (int i = 0; i < 50; i++)
     {
-        map.push_back(new Wall(775, i * cSize, cSize));
+        map.push_back(new Wall(780, i * cSize, cSize));
     }
 
     //RIGHT-WALL
@@ -60,7 +61,7 @@ void Game::InitGame()
     coins.push_back(new Gold(700, 405, cSize));
 
     //Enemies
-    enemies.push_back(new Enemy({700, 405}, cSize));
+    //enemies.push_back(new Enemy({700, 405}, cSize));
 }
 
 void Game::Update()
@@ -69,8 +70,8 @@ void Game::Update()
     if (runGame == true)
     {
         player->Update();
-        for (auto e : enemies) e->Update();
     }
+    for (auto e : enemies) e->Update();
 
     player->ResetFlags();
     for (auto e : enemies) e->ResetFlags();
@@ -92,8 +93,14 @@ void Game::Draw()
 
         for (auto i : map) //auto checa que tipo de variable es y la guarda
         {
+            i->Update(GetFrameTime());
+
             player->Collision(*i);
             for (auto e : enemies) e->Collision(*i);
+
+            if (i->GetType() == TileType::Brick && player->IsDiggingAt(*i))
+                static_cast<Brick*>(i)->Dig();
+
             i->Draw();
         }
 
